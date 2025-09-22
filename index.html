@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAR WORLD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 350px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .container h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .output {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>CAR WORLD</h1>
+
+  <!-- Container 1: Store Data -->
+  <div class="container">
+    <h2>Car Details</h2>
+    <input type="text" id="brand" placeholder="Car Brand"><br>
+    <input type="text" id="price" placeholder="Car Price"><br>
+    <input type="text" id="key" placeholder="Key"><br>
+    <button onclick="storeData()">Store Result</button>
+    <div class="output" id="storeMsg"></div>
+  </div>
+
+  <!-- Container 2: Retrieve Data -->
+  <div class="container">
+    <h2>Retrieve Car</h2>
+    <input type="text" id="retrieveKey" placeholder="Enter Key"><br>
+    <button onclick="retrieveData()">Retrieve</button>
+    <div class="output" id="retrieveMsg"></div>
+  </div>
+
+  <!-- Container 3: Delete Data -->
+  <div class="container">
+    <h2>Delete Car</h2>
+    <input type="text" id="deleteKey" placeholder="Enter Key"><br>
+    <button onclick="deleteData()">Delete</button>
+    <div class="output" id="deleteMsg"></div>
+  </div>
+
+  <!-- Button for clearing all -->
+  <button onclick="clearAll()">Delete All Records</button>
+  <div class="output" id="clearMsg"></div>
+
+  <script>
+    // Store car data
+    function storeData() {
+      const brand = document.getElementById("brand").value;
+      const price = document.getElementById("price").value;
+      const key = document.getElementById("key").value;
+
+      if (brand && price && key) {
+        const car = { brand, price };
+        localStorage.setItem(key, JSON.stringify(car));
+        document.getElementById("storeMsg").innerText = "Car stored successfully!";
+      } else {
+        document.getElementById("storeMsg").innerText = "Please fill all fields!";
+      }
+    }
+
+    // Retrieve car data
+    function retrieveData() {
+      const key = document.getElementById("retrieveKey").value;
+      const data = localStorage.getItem(key);
+
+      if (data) {
+        const car = JSON.parse(data);
+        document.getElementById("retrieveMsg").innerText = `Brand: ${car.brand}, Price: ${car.price}`;
+      } else {
+        document.getElementById("retrieveMsg").innerText = "No record found!";
+      }
+    }
+
+    // Delete specific car
+    function deleteData() {
+      const key = document.getElementById("deleteKey").value;
+      if (localStorage.getItem(key)) {
+        localStorage.removeItem(key);
+        document.getElementById("deleteMsg").innerText = "Record deleted!";
+      } else {
+        document.getElementById("deleteMsg").innerText = "Key not found!";
+      }
+    }
+
+    // Clear all records
+    function clearAll() {
+      localStorage.clear();
+      document.getElementById("clearMsg").innerText = "All records deleted!";
+    }
+  </script>
+</body>
+</html>
